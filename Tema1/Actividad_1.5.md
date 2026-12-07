@@ -179,11 +179,7 @@ curl -i http://localhost/dir1/
 sudo tail -n 5 /var/log/apache2/error.log
 ```
 
-![Captura 6 - Configuración RequireAll en dir1](capturas/06-dir1-config-final.png)
-> *Bloque `<RequireAll>` editado en `/etc/apache2/sites-available/000-default.conf`.*
-
-![Captura 7 - Prueba de acceso en dir1](capturas/07-dir1-prueba-final.png)
-> *Comprobación del funcionamiento de la restricción desde navegador o terminal.*
+<img width="373" height="143" alt="imagen" src="https://github.com/user-attachments/assets/e7bb49d7-6d04-4593-928d-5e4712ddc6a3" />
 
 ---
 
@@ -211,8 +207,5 @@ curl -i http://localhost/dir2/
 sudo tail -n 5 /var/log/apache2/error.log
 ```
 
-![Captura 8 - Configuración RequireAll en dir2](capturas/08-dir2-config-final.png)
-> *Bloque `<RequireAll>` configurado para `/var/www/html/dir2`.*
+<img width="450" height="159" alt="imagen" src="https://github.com/user-attachments/assets/2fb2d43a-6821-4058-bb32-05b23256cffd" />
 
-![Captura 9 - Prueba de acceso en dir2](capturas/09-dir2-prueba-final.png)
-> *Verificación final de acceso a `dir2` desde la máquina virtual Ubuntu.*
