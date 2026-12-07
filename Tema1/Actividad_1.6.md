@@ -129,10 +129,16 @@ Expresión regular:
 \b\d+\b
 ```
 
+- `\b` marca los límites de palabra para asegurar que no forme parte de una cadena alfanumérica mayor.
+- `\d+` exige uno o más dígitos numéricos del `0` al `9`, sin permitir signos ni decimales.
+
 ### 10.2. Número entero con signo
 ```regex
 [-+]?\d+
 ```
+
+- `[-+]?` permite un signo negativo (`-`) o positivo (`+`) opcional al inicio del número.
+- `\d+` exige uno o más dígitos enteros a continuación.
 
 ---
 
@@ -143,10 +149,17 @@ Expresión regular:
 [-+]?([0-9]*\.[0-9]+|[0-9]+)
 ```
 
+- `[-+]?` permite un signo positivo o negativo opcional al principio.
+- `[0-9]*\.[0-9]+` valida números con parte decimal (tanto con parte entera como sin ella, por ejemplo `3.14` o `.5`), exigiendo al menos un dígito detrás del punto.
+- `|[0-9]+` actúa como alternativa para aceptar también números enteros sin punto decimal.
+
 ### 11.2. Números reales con exponente
 ```regex
 [-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?
 ```
+
+- `[-+]?[0-9]*\.?[0-9]+` captura la mantisa (parte entera y/o decimal con signo opcional).
+- `([eE][-+]?[0-9]+)?` añade un grupo opcional para la notación científica: la letra `e` o `E`, un signo opcional (`[-+]?`) y uno o más dígitos para el exponente (`[0-9]+`).
 
 ---
 
@@ -156,6 +169,12 @@ Expresión regular:
 ```regex
 \b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b
 ```
+
+- `\b` delimita el inicio y el final de la dirección de correo.
+- `[a-zA-Z0-9._%+-]+` valida el nombre de usuario (uno o más caracteres alfanuméricos o símbolos permitidos).
+- `@` exige el símbolo arroba separador.
+- `[a-zA-Z0-9.-]+` valida el nombre del dominio y posibles subdominios.
+- `\.[a-zA-Z]{2,}` exige el punto final seguido de una extensión de dominio (TLD) de al menos 2 letras (como `.es`, `.com`, `.org`).
 
 ### 12.2. Números del 0 a 255
 ```regex
