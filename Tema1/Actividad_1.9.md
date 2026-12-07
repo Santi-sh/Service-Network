@@ -151,6 +151,8 @@ Modificamos únicamente la línea `Satisfy All` por `Satisfy Any` en `/etc/apach
 Realizamos las mismas pruebas:
 
 1. **Desde `localhost`:** Entra **directamente sin pedir usuario ni contraseña**, ya que cumple la condición de IP permitida.
+<img width="829" height="180" alt="imagen" src="https://github.com/user-attachments/assets/569f56b5-7c73-4bdc-bddc-5c949495d476" />
+
 2. **Desde otra IP (`http://192.168.X.X/privado2` o desde el equipo anfitrión):** Como no cumple la restricción de host, Apache solicita credenciales. Al introducir `usuario1` o `usuario2` (`grupo1`), concede el acceso.
 
 
