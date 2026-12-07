@@ -15,7 +15,7 @@ sudo a2enmod auth_basic authz_groupfile access_compat
 sudo systemctl restart apache2
 ```
 
-> **[INSERTAR CAPTURA 1]:** *Terminal mostrando la activación de los módulos (`a2enmod`) y el estado activo del servicio Apache (`sudo systemctl status apache2`).*
+<img width="967" height="292" alt="imagen" src="https://github.com/user-attachments/assets/0525461e-ec6e-4955-8d4f-8a18827607d2" />
 
 ---
 
@@ -49,7 +49,8 @@ grupo1: usuario1 usuario2
 grupo2: usuario3 usuario4 usuario5
 ```
 
-> **[INSERTAR CAPTURA 2]:** *Terminal ejecutando los comandos `htpasswd` y mostrando el contenido de los ficheros `/etc/apache2/passwd/usuarios` (con las contraseñas cifradas) y `/etc/apache2/passwd/grupos` mediante `cat`.*
+<img width="811" height="96" alt="imagen" src="https://github.com/user-attachments/assets/1b1ec15a-16ed-433a-bd9c-6b9d3fd514ae" />
+
 
 ---
 
@@ -95,7 +96,9 @@ sudo systemctl reload apache2
 1. Abrimos el navegador en Ubuntu y accedemos a `http://localhost/privado1`.
 2. Introducimos las credenciales de cualquier usuario (por ejemplo, `usuario4`).
 
-> **[INSERTAR CAPTURA 3]:** *Navegador mostrando la ventana emergente de solicitud de usuario/contraseña y el acceso concedido a `http://localhost/privado1` con `usuario4`.*
+<img width="899" height="423" alt="imagen" src="https://github.com/user-attachments/assets/fc498588-5430-4cd9-bd29-ddbf9e38dff9" />
+
+<img width="990" height="204" alt="imagen" src="https://github.com/user-attachments/assets/50d87e33-99f8-4db8-ab05-cfa2166dbd86" />
 
 ---
 
