@@ -184,7 +184,8 @@ curl -i -e "http://ejemplo.com/" http://localhost/prueba.png
 curl -i -e "http://externo.com/" http://localhost/prueba.png
 ```
 
-> **[INSERTAR CAPTURA 4.3]:** *Terminal comparando la respuesta permitida con `Referer` de `ejemplo.com` y el bloqueo `403 Forbidden` con un `Referer` externo.*
+<img width="1051" height="435" alt="imagen" src="https://github.com/user-attachments/assets/48104f93-0fe1-4021-9943-28eeee4e82c0" />
+
 
 ---
 
@@ -196,13 +197,14 @@ Validamos que no haya errores de sintaxis en la configuración de Apache y recar
 sudo apache2ctl configtest
 sudo systemctl restart apache2
 ```
-
-> **[INSERTAR CAPTURA 3]:** *Terminal mostrando `Syntax OK` tras ejecutar `sudo apache2ctl configtest`.*
+<img width="1047" height="98" alt="imagen" src="https://github.com/user-attachments/assets/f0ab7bdc-7121-47be-82ab-89c9566b1453" />
 
 Finalmente, abrimos el navegador web en nuestra máquina virtual Ubuntu y comprobamos los resultados:
 1. Accedemos a `http://localhost/pagina1.html` y verificamos que se muestra el contenido de `pagina2.html` manteniendo `pagina1.html` en la URL.
+
+<img width="1004" height="381" alt="imagen" src="https://github.com/user-attachments/assets/96e604a0-a7e8-4215-a12c-fc0b1b2f0192" />
+
 2. Accedemos a `http://localhost/suma/5/3` y verificamos que `operacion.php` muestra `Resultado: 5 + 3 = 8`.
 
-> **[INSERTAR CAPTURA 4]:** *Navegador mostrando la petición `http://localhost/pagina1.html` cargando el contenido de la Página 2.*
+<img width="765" height="327" alt="imagen" src="https://github.com/user-attachments/assets/b311b7fc-0112-4677-bc56-3306c3a2f766" />
 
-> **[INSERTAR CAPTURA 5]:** *Navegador mostrando la URL amigable `http://localhost/suma/5/3` ejecutando `operacion.php` correctamente.*
