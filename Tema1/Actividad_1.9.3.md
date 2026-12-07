@@ -1,4 +1,4 @@
-# Actividad #9: Autenticación MySQL/MariaDB
+# Actividad #9.3: Autenticación MySQL/MariaDB
 
 En esta práctica se configura la autenticación de usuarios en **Apache HTTP Server** sobre **Ubuntu** respaldada por una base de datos **MySQL/MariaDB** a través del módulo **`mod_dbd`** y **`mod_authn_dbd`**, apoyándonos en la documentación oficial y en las guías indicadas en el enunciado.
 
