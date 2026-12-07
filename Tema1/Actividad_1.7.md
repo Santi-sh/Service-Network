@@ -180,8 +180,8 @@ Comprobación en terminal:
 ```bash
 sudo touch /var/www/html/prueba.png
 sudo apache2ctl configtest && sudo systemctl reload apache2
-curl -i -e "[http://ejemplo.com/](http://ejemplo.com/)" http://localhost/prueba.png
-curl -i -e "[http://externo.com/](http://externo.com/)" http://localhost/prueba.png
+curl -i -e "http://ejemplo.com/" http://localhost/prueba.png
+curl -i -e "http://externo.com/" http://localhost/prueba.png
 ```
 
 > **[INSERTAR CAPTURA 4.3]:** *Terminal comparando la respuesta permitida con `Referer` de `ejemplo.com` y el bloqueo `403 Forbidden` con un `Referer` externo.*
