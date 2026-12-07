@@ -28,7 +28,7 @@ sudo apt update && sudo apt install -y php libapache2-mod-php
 sudo systemctl restart apache2
 ```
 
-> **[INSERTAR CAPTURA 1]:** *Terminal mostrando la activación del módulo con `sudo a2enmod rewrite` y el reinicio de Apache.*
+<img width="1070" height="407" alt="imagen" src="https://github.com/user-attachments/assets/e00b455f-d974-4e65-83ef-a0d0a31a5650" />
 
 ---
 
