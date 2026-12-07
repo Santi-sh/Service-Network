@@ -128,10 +128,15 @@ Añadimos la configuración para `/var/www/html/privado2` en `/etc/apache2/sites
 Recargamos Apache (`sudo systemctl reload apache2`) y realizamos las pruebas:
 
 1. **Desde `localhost` con usuario del `grupo1` (`usuario1`):** Pide contraseña y permite el acceso.
+<img width="854" height="224" alt="imagen" src="https://github.com/user-attachments/assets/70344c5a-c290-4cc1-a315-ade5def5d36d" />
+
 2. **Desde `localhost` con usuario del `grupo2` (`usuario3`):** Pide contraseña pero rechaza el acceso (vuelve a pedir credenciales o muestra error `401 Unauthorized`).
+<img width="877" height="439" alt="imagen" src="https://github.com/user-attachments/assets/18fe65fb-b7d9-40db-9c8c-6245741771c0" />
+
 3. **Desde otra IP (por ejemplo, accediendo mediante la IP de la tarjeta de red de la VM `http://192.168.X.X/privado2` o desde el equipo anfitrión):** Deniega el acceso directamente (`403 Forbidden`) sin llegar a pedir contraseña.
 
-> **[INSERTAR CAPTURA 4]:** *Comprobación de `Satisfy All`: acceso correcto desde `localhost` con `usuario1` y error `403 Forbidden` al intentar entrar usando la IP de red de la máquina virtual.*
+<img width="818" height="251" alt="imagen" src="https://github.com/user-attachments/assets/afb8d274-cbf3-4e99-bf01-14f8feca5223" />
+
 
 ---
 
@@ -148,7 +153,6 @@ Realizamos las mismas pruebas:
 1. **Desde `localhost`:** Entra **directamente sin pedir usuario ni contraseña**, ya que cumple la condición de IP permitida.
 2. **Desde otra IP (`http://192.168.X.X/privado2` o desde el equipo anfitrión):** Como no cumple la restricción de host, Apache solicita credenciales. Al introducir `usuario1` o `usuario2` (`grupo1`), concede el acceso.
 
-> **[INSERTAR CAPTURA 5]:** *Comprobación de `Satisfy Any`: acceso directo a `http://localhost/privado2` sin ventana de login, y petición de credenciales al acceder desde la IP de red (`192.168.X.X`).*
 
 ---
 
