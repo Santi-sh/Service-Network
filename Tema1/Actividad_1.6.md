@@ -18,7 +18,7 @@ Antes de resolver los supuestos, revisamos las referencias recomendadas en el en
 
 Accedemos a **RegexOne** (`http://regexone.com`) y completamos las lecciones prácticas para familiarizarnos con la construcción de patrones y la validación sobre los casos de prueba de la web.
 
-<img width="1432" height="955" alt="imagen" src="https://github.com/user-attachments/assets/57fc0300-94ee-4b45-b164-19499bd7ff56" />
+<img width="1232" height="755" alt="imagen" src="https://github.com/user-attachments/assets/57fc0300-94ee-4b45-b164-19499bd7ff56" />
 
 ---
 
