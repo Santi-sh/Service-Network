@@ -9,9 +9,9 @@ sudo mkdir -p /var/www/html/dir1 /var/www/html/dir2
 echo "Directorio 1" | sudo tee /var/www/html/dir1/index.html
 echo "Directorio 2" | sudo tee /var/www/html/dir2/index.html
 ```
+<img width="1045" height="147" alt="imagen" src="https://github.com/user-attachments/assets/d370614d-e32f-4414-a6ac-33d1ce911b1c" />
 
-![Captura 1 - Creación de directorios en Ubuntu](capturas/01-creacion-directorios.png)
-> *Demostración en terminal de la creación de `/var/www/html/dir1` y `/var/www/html/dir2` junto con el listado `ls -l`.*
+<img width="896" height="265" alt="imagen" src="https://github.com/user-attachments/assets/bc8781d5-5dea-49b5-9679-d89c2179a513" />
 
 ---
 
@@ -66,13 +66,43 @@ Todas estas directivas se aplican dentro de `<Directory /var/www/html/dir1>` en 
 * **Apache 2.2 (obsoleto):** `Allow from 10.3.0.100`
 * **Apache 2.4 (actual):** `Require ip 10.3.0.100`
 
-![Captura 2 - Permitir IP 10.3.0.100](capturas/02-dir1-ip.png)
-> *Configuración en `000-default.conf` y comprobación de acceso mediante terminal (`curl`).*
+Configuración en `/etc/apache2/sites-available/000-default.conf`:
+```apache
+<Directory /var/www/html/dir1>
+    Require ip 10.3.0.100
+</Directory>
+```
+
+Comandos ejecutados en terminal para editar, recargar y comprobar el acceso:
+```bash
+sudo nano /etc/apache2/sites-available/000-default.conf
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+curl -i http://localhost/dir1/
+```
+
+<img width="836" height="586" alt="imagen" src="https://github.com/user-attachments/assets/f285d193-770f-45fb-b3d2-3105685c576d" />
+
 
 ### 3.2. Permitir acceso desde `"marisma.intranet"`
 
 * **Apache 2.2 (obsoleto):** `Allow from marisma.intranet`
 * **Apache 2.4 (actual):** `Require host marisma.intranet`
+
+Configuración en `/etc/apache2/sites-available/000-default.conf`:
+```apache
+<Directory /var/www/html/dir1>
+    Require host marisma.intranet
+</Directory>
+```
+
+Comandos ejecutados en terminal para aplicar y comprobar el cambio:
+```bash
+sudo nano /etc/apache2/sites-available/000-default.conf
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+curl -i http://localhost/dir1/
+```
 
 ![Captura 3 - Permitir host marisma.intranet](capturas/03-dir1-host.png)
 > *Configuración `Require host marisma.intranet` aplicada y comprobada en Ubuntu.*
@@ -82,6 +112,20 @@ Todas estas directivas se aplican dentro de `<Directory /var/www/html/dir1>` en 
 * **Apache 2.2 (obsoleto):** `Allow from .marisma.intranet`
 * **Apache 2.4 (actual):** `Require host .marisma.intranet`
 
+Configuración en `/etc/apache2/sites-available/000-default.conf`:
+```apache
+<Directory /var/www/html/dir1>
+    Require host .marisma.intranet
+</Directory>
+```
+
+Comandos ejecutados en terminal para aplicar la directiva y recargar Apache:
+```bash
+sudo nano /etc/apache2/sites-available/000-default.conf
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+```
+
 ![Captura 4 - Permitir subdominios de marisma.intranet](capturas/04-dir1-subdominios.png)
 > *Configuración `Require host .marisma.intranet` en el archivo de Apache y recarga del servicio.*
 
@@ -89,6 +133,20 @@ Todas estas directivas se aplican dentro de `<Directory /var/www/html/dir1>` en 
 
 * **Apache 2.2 (obsoleto):** `Allow from 10.3.0.100/255.255.0.0`
 * **Apache 2.4 (actual):** `Require ip 10.3.0.100/255.255.0.0`
+
+Configuración en `/etc/apache2/sites-available/000-default.conf`:
+```apache
+<Directory /var/www/html/dir1>
+    Require ip 10.3.0.100/255.255.0.0
+</Directory>
+```
+
+Comandos ejecutados en terminal para validar la sintaxis y recargar el servicio:
+```bash
+sudo nano /etc/apache2/sites-available/000-default.conf
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+```
 
 ![Captura 5 - Permitir red con máscara 255.255.0.0](capturas/05-dir1-mascara.png)
 > *Configuración aplicada y validación de sintaxis con `sudo apache2ctl configtest`.*
