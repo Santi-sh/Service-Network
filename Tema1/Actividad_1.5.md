@@ -126,9 +126,8 @@ sudo nano /etc/apache2/sites-available/000-default.conf
 sudo apache2ctl configtest
 sudo systemctl reload apache2
 ```
+<img width="396" height="100" alt="imagen" src="https://github.com/user-attachments/assets/8f352e04-7997-4c0b-bcda-b00bdb4d8e19" />
 
-![Captura 4 - Permitir subdominios de marisma.intranet](capturas/04-dir1-subdominios.png)
-> *Configuración `Require host .marisma.intranet` en el archivo de Apache y recarga del servicio.*
 
 ### 3.4. Permitir acceso desde `"10.3.0.100"` con máscara `"255.255.0.0"`
 
@@ -149,8 +148,10 @@ sudo apache2ctl configtest
 sudo systemctl reload apache2
 ```
 
-![Captura 5 - Permitir red con máscara 255.255.0.0](capturas/05-dir1-mascara.png)
-> *Configuración aplicada y validación de sintaxis con `sudo apache2ctl configtest`.*
+<img width="435" height="86" alt="imagen" src="https://github.com/user-attachments/assets/a682552a-3fee-4abf-a2cd-391d847fa4af" />
+
+<img width="1043" height="100" alt="imagen" src="https://github.com/user-attachments/assets/9d0351ab-ae96-46c8-9172-549a1562c701" />
+
 
 ---
 
@@ -166,6 +167,16 @@ sudo systemctl reload apache2
         Require not ip 10.3.0.101
     </RequireAll>
 </Directory>
+```
+
+Comandos ejecutados en terminal para aplicar y comprobar la regla en `dir1`:
+
+```bash
+sudo nano /etc/apache2/sites-available/000-default.conf
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+curl -i http://localhost/dir1/
+sudo tail -n 5 /var/log/apache2/error.log
 ```
 
 ![Captura 6 - Configuración RequireAll en dir1](capturas/06-dir1-config-final.png)
@@ -190,9 +201,18 @@ sudo systemctl reload apache2
 </Directory>
 ```
 
+Comandos ejecutados en terminal para aplicar y comprobar la regla en `dir2`:
+
+```bash
+sudo nano /etc/apache2/sites-available/000-default.conf
+sudo apache2ctl configtest
+sudo systemctl reload apache2
+curl -i http://localhost/dir2/
+sudo tail -n 5 /var/log/apache2/error.log
+```
+
 ![Captura 8 - Configuración RequireAll en dir2](capturas/08-dir2-config-final.png)
 > *Bloque `<RequireAll>` configurado para `/var/www/html/dir2`.*
 
 ![Captura 9 - Prueba de acceso en dir2](capturas/09-dir2-prueba-final.png)
 > *Verificación final de acceso a `dir2` desde la máquina virtual Ubuntu.*
-
