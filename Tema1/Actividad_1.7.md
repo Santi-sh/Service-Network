@@ -184,7 +184,7 @@ curl -i -e "http://ejemplo.com/" http://localhost/prueba.png
 curl -i -e "http://externo.com/" http://localhost/prueba.png
 ```
 
-<img width="1051" height="435" alt="imagen" src="https://github.com/user-attachments/assets/48104f93-0fe1-4021-9943-28eeee4e82c0" />
+<img width="1051" height="535" alt="imagen" src="https://github.com/user-attachments/assets/48104f93-0fe1-4021-9943-28eeee4e82c0" />
 
 
 ---
