@@ -135,9 +135,9 @@ RewriteRule ^(.*)$ [http://www.ejemplo.com/$1](http://www.ejemplo.com/$1) [R=301
 - `[R=301,L]` devuelve una redirección permanente HTTP `301` hacia la URL con `www` conservando la ruta capturada en `$1`.
 
 **Cómo probarlo en el navegador:**
-1. Añade temporalmente `127.0.0.1 ejemplo.com` en `/etc/hosts`, valida con `sudo apache2ctl configtest` y recarga con `sudo systemctl reload apache2`.
+1. Añade temporalmente `127.0.0.1 ejemplo.com` en `/etc/hosts` (`sudo nano /etc/hosts`), valida la configuración con `sudo apache2ctl configtest` y recarga Apache con `sudo systemctl reload apache2`.
 2. Abre las herramientas de desarrollador del navegador (`F12` -> pestaña **Red / Network**) y visita `http://ejemplo.com/pagina2.html`.
-3. Observa la respuesta `301` y la cabecera `Location` hacia `http://www.ejemplo.com/pagina2.html` (después retira la línea de `/etc/hosts` para no alterar tu entorno).
+3. Observa la respuesta `301` y la cabecera `Location` hacia `http://www.ejemplo.com/pagina2.html` (después retira la línea `127.0.0.1 ejemplo.com` de `/etc/hosts` para no alterar tu entorno).
 
 > **[INSERTAR CAPTURA 4.1]:** *Navegador (con herramientas de red abiertas o barra de direcciones) mostrando la redirección `301` de `ejemplo.com` hacia `www.ejemplo.com`.*
 
