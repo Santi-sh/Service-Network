@@ -141,7 +141,10 @@ sudo apache2ctl configtest && sudo systemctl reload apache2
 curl -i -H "Host: ejemplo.com" http://localhost/pagina2.html
 ```
 
-> **[INSERTAR CAPTURA 4.1]:** *Terminal mostrando la petición con `Host: ejemplo.com` y la respuesta `HTTP/1.1 301` con la cabecera `Location` hacia `www.ejemplo.com`.*
+<img width="1090" height="330" alt="imagen" src="https://github.com/user-attachments/assets/62d9927f-53cb-41e8-a2e8-45954379dc22" />
+
+<img width="678" height="199" alt="imagen" src="https://github.com/user-attachments/assets/33e43823-70f3-4a41-8aa2-74f8cc754591" />
+
 
 ### 4.2. Redirección de HTTP a HTTPS
 
@@ -159,7 +162,8 @@ sudo apache2ctl configtest && sudo systemctl reload apache2
 curl -i http://localhost/pagina2.html
 ```
 
-> **[INSERTAR CAPTURA 4.2]:** *Terminal mostrando la respuesta `301` redirigiendo hacia `https://`.*
+<img width="854" height="330" alt="imagen" src="https://github.com/user-attachments/assets/82b98ddb-79f6-4338-8e3c-6e891290b846" />
+
 
 ### 4.3. Evitar *Hotlinking* de imágenes desde sitios externos
 
