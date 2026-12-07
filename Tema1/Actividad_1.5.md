@@ -83,6 +83,7 @@ curl -i http://localhost/dir1/
 
 <img width="836" height="586" alt="imagen" src="https://github.com/user-attachments/assets/f285d193-770f-45fb-b3d2-3105685c576d" />
 
+<img width="933" height="317" alt="imagen" src="https://github.com/user-attachments/assets/89df214d-b831-49de-835d-aa5d1847f220" />
 
 ### 3.2. Permitir acceso desde `"marisma.intranet"`
 
@@ -104,8 +105,8 @@ sudo systemctl reload apache2
 curl -i http://localhost/dir1/
 ```
 
-![Captura 3 - Permitir host marisma.intranet](capturas/03-dir1-host.png)
-> *Configuración `Require host marisma.intranet` aplicada y comprobada en Ubuntu.*
+<img width="487" height="109" alt="imagen" src="https://github.com/user-attachments/assets/a9239108-d766-4078-90bd-e950054e79f0" />
+
 
 ### 3.3. Permitir acceso desde cualquier subdominio de `"marisma.intranet"`
 
