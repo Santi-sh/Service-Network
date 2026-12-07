@@ -1,4 +1,4 @@
-# Actividad #9: Expresiones Regulares (Regex) en Ubuntu
+# Actividad #6: Expresiones Regulares (Regex) en Ubuntu
 
 En esta práctica se resuelven los supuestos propuestos sobre **Expresiones Regulares**, apoyándonos en las lecturas recomendadas del enunciado, completando los ejercicios interactivos de **RegexOne** y validando cada patrón en nuestra máquina virtual **Ubuntu** mediante las utilidades de línea de comandos `grep` y `sed`.
 
@@ -162,4 +162,101 @@ printf "FF5733\n#00FF00\n0x1A2B3C4D\n#12\n" | grep -P '(#|0x)?(?:[0-9A-F]{2}){3,
 
 ## Paso 10: Palabras de 4 letras
 
-Expresión
+Expresión regular:
+```regex
+\b\w{4}\b
+```
+
+- `\b` delimita el inicio y el fin de la palabra.
+- `\w{4}` exige exactamente 4 caracteres de palabra.
+
+Comprobación en Ubuntu:
+```bash
+printf "hola\nred\nredes\nping\nhost\n" | grep -P '\b\w{4}\b'
+```
+
+---
+
+## Paso 11: Números enteros (sin signo y con signo)
+
+### 11.1. Número entero sin signo
+Expresión regular:
+```regex
+\b\d+\b
+```
+
+Comprobación en Ubuntu:
+```bash
+printf "0\n255\n1024\n-10\n" | grep -P '\b\d+\b'
+```
+
+### 11.2. Número entero con signo
+Expresión regular:
+```regex
+[-+]?\d+
+```
+
+Comprobación en Ubuntu:
+```bash
+printf "+42\n-100\n0\n25\n" | grep -P '[-+]?\d+'
+```
+
+---
+
+## Paso 12: Números reales y números reales con exponente
+
+### 12.1. Números reales
+Expresión regular:
+```regex
+[-+]?([0-9]*\.[0-9]+|[0-9]+)
+```
+
+Comprobación en Ubuntu:
+```bash
+printf "42\n-3.14\n.5\n+10.25\nabc\n" | grep -E '[-+]?([0-9]*\.[0-9]+|[0-9]+)'
+```
+
+### 12.2. Números reales con exponente
+Expresión regular:
+```regex
+[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?
+```
+
+Comprobación en Ubuntu:
+```bash
+printf "1.5e-10\n2E+4\n3.14\n-7\n" | grep -E '[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?'
+```
+
+> **[INSERTAR CAPTURA 5]:** *Terminal mostrando la salida de las pruebas de los Pasos 9, 10, 11 y 12.*
+
+---
+
+## Paso 13: Email y números del 0 a 255
+
+### 13.1. Email
+Expresión regular:
+```regex
+\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b
+```
+
+Comprobación en Ubuntu:
+```bash
+printf "alumno@ejemplo.com\nusuario.redes_26@dominio.es\ncorreo-invalido@\n" | grep -P '\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b'
+```
+
+### 13.2. Números del 0 a 255
+Expresión regular:
+```regex
+^([01][0-9][0-9]|2[0-4][0-9]|25[0-5])$
+```
+
+- `[01][0-9][0-9]` cubre de `000` a `199`.
+- `2[0-4][0-9]` cubre de `200` a `249`.
+- `25[0-5]` cubre de `250` a `255`.
+
+Comprobación en Ubuntu:
+```bash
+printf "000\n128\n199\n249\n255\n256\n300\n" | grep -E '^([01][0-9][0-9]|2[0-4][0-9]|25[0-5])$'
+```
+
+> **[INSERTAR CAPTURA 6]:** *Terminal mostrando la comprobación de Email y números del 0 a 255 en Ubuntu.*
