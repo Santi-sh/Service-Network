@@ -35,7 +35,8 @@ sudo chown -R $USER:$USER /var/www/prueba.com/public_html
 sudo chmod -R 755 /var/www
 ```
 
-> **[INSERTAR CAPTURA 1]:** *Terminal mostrando la creación de los directorios y la comprobación de permisos con `ls -ld /var/www/*/public_html`.*
+<img width="1019" height="131" alt="imagen" src="https://github.com/user-attachments/assets/3f058e66-a1c2-4275-9e67-2ca7ea91a9c4" />
+
 
 ---
 
@@ -99,6 +100,9 @@ Dejamos el archivo con la siguiente estructura:
 </VirtualHost>
 ```
 
+<img width="918" height="394" alt="imagen" src="https://github.com/user-attachments/assets/5b90b409-24e8-4543-9f6d-8ed3bcb09b0f" />
+
+
 ### 4.2. Configurar `prueba.com.conf`
 ```bash
 sudo cp /etc/apache2/sites-available/ejemplo.com.conf /etc/apache2/sites-available/prueba.com.conf
@@ -116,8 +120,7 @@ Modificamos las referencias para el segundo dominio:
     CustomLog ${APACHE_LOG_DIR}/access.log combined
 </VirtualHost>
 ```
-
-> **[INSERTAR CAPTURA 2]:** *Terminal mostrando el contenido de los ficheros `ejemplo.com.conf` y `prueba.com.conf` en `/etc/apache2/sites-available/`.*
+<img width="907" height="392" alt="imagen" src="https://github.com/user-attachments/assets/70cfd38c-d29a-4ed5-b171-8ddfa859afca" />
 
 ---
 
