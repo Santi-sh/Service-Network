@@ -28,7 +28,7 @@ Accedemos a **RegexOne** (`http://regexone.com`) y completamos las lecciones pr�
 
 Expresión regular:
 ```regex
-^/www/(.+/)?[0-9]{3}
+"^/www/(.+/)?[0-9]{3}"
 ```
 
 - `^/www/` indica que la ruta comienza por `/www/`.
@@ -41,7 +41,7 @@ Expresión regular:
 
 Expresión regular:
 ```regex
-.+\.(gif|jpe?g|png)$
+".+\.(gif|jpe?g|png)$"
 ```
 
 - `.+` exige al menos un carácter para el nombre del fichero.
@@ -145,4 +145,26 @@ Expresión regular:
 
 ### 11.2. Números reales con exponente
 ```regex
-[-+]?[0-9]*\.?[0-9
+[-+]?[0-9]*\.?[0-9]+([eE][-+]?[0-9]+)?
+```
+
+---
+
+## Paso 12: Email y números del 0 a 255
+
+### 12.1. Email
+```regex
+\b[a-zA-Z0-9._%+-]+@[a-zA-Z0-9.-]+\.[a-zA-Z]{2,}\b
+```
+
+### 12.2. Números del 0 a 255
+```regex
+^([01][0-9][0-9]|2[0-4][0-9]|25[0-5])$
+```
+
+- `[01][0-9][0-9]` cubre del `000` al `199`.
+- `2[0-4][0-9]` cubre del `200` al `249`.
+- `25[0-5]` cubre del `250` al `255`.
+
+> **[INSERTAR CAPTURA 3]:** *Captura final de los ejercicios completados / comprobación en RegexOne.*
+```
