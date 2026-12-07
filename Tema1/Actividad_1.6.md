@@ -167,4 +167,4 @@ Expresión regular:
 - `25[0-5]` cubre del `250` al `255`.
 
 > **[INSERTAR CAPTURA 3]:** *Captura final de los ejercicios completados / comprobación en RegexOne.*
-```
+
