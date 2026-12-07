@@ -169,8 +169,9 @@ Abrimos el navegador web dentro de nuestra máquina virtual Ubuntu y accedemos a
 * `http://ejemplo.com`
 * `http://prueba.com`
 
-<img width="1071" height="324" alt="imagen" src="https://github.com/user-attachments/assets/5edecb17-a37c-41d4-be30-bbf7009fdcc3" />
+<img width="977" height="247" alt="imagen" src="https://github.com/user-attachments/assets/8ca3adb0-e6ee-4470-bda5-c31611f20dc8" />
 
-<img width="1060" height="226" alt="imagen" src="https://github.com/user-attachments/assets/7432f33d-f88d-43cb-bb72-b7114f6dd0a9" />
+<img width="965" height="228" alt="imagen" src="https://github.com/user-attachments/assets/82f578bb-5ea2-4e0b-be0f-9bfc8be32aa2" />
+
 
 
