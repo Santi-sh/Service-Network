@@ -122,9 +122,10 @@ RewriteRule ^([a-z]+)/([0-9]+)/([0-9]+)$ operacion.php?op=$1&op1=$2&op2=$3 [L]
 
 ## Paso 4: Ejemplos adicionales de redirecciones útiles (`elarraydejota`)
 
-Siguiendo la guía complementaria de redirecciones comunes con `mod_rewrite`, probamos también reglas con condiciones (`RewriteCond`) y redirecciones externas (`[R=301]`):
+Siguiendo la guía complementaria de redirecciones comunes con `mod_rewrite`, probamos también reglas con condiciones (`RewriteCond`) y redirecciones externas (`[R=301]`) dentro de `<Directory /var/www/html>`, validando la sintaxis y recargando Apache antes de probar en el navegador.
 
 ### 4.1. Redirección de dominio sin `www` a dominio con `www` (o viceversa)
+
 ```apache
 RewriteCond %{HTTP_HOST} ^ejemplo\.com$ [NC]
 RewriteRule ^(.*)$ [http://www.ejemplo.com/$1](http://www.ejemplo.com/$1) [R=301,L]
@@ -133,7 +134,15 @@ RewriteRule ^(.*)$ [http://www.ejemplo.com/$1](http://www.ejemplo.com/$1) [R=301
 - `RewriteCond %{HTTP_HOST}` comprueba si el dominio solicitado no lleva `www`.
 - `[R=301,L]` devuelve una redirección permanente HTTP `301` hacia la URL con `www` conservando la ruta capturada en `$1`.
 
+**Cómo probarlo en el navegador:**
+1. Añade temporalmente `127.0.0.1 ejemplo.com` en `/etc/hosts`, valida con `sudo apache2ctl configtest` y recarga con `sudo systemctl reload apache2`.
+2. Abre las herramientas de desarrollador del navegador (`F12` -> pestaña **Red / Network**) y visita `http://ejemplo.com/pagina2.html`.
+3. Observa la respuesta `301` y la cabecera `Location` hacia `http://www.ejemplo.com/pagina2.html` (después retira la línea de `/etc/hosts` para no alterar tu entorno).
+
+> **[INSERTAR CAPTURA 4.1]:** *Navegador (con herramientas de red abiertas o barra de direcciones) mostrando la redirección `301` de `ejemplo.com` hacia `www.ejemplo.com`.*
+
 ### 4.2. Redirección de HTTP a HTTPS
+
 ```apache
 RewriteCond %{HTTPS} off
 RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
@@ -141,7 +150,14 @@ RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
 
 - Comprueba si la conexión no está cifrada (`%{HTTPS} off`) y redirige automáticamente a la versión `https://`.
 
+**Cómo probarlo en el navegador:**
+1. Añade la regla dentro de `<Directory /var/www/html>`, ejecuta `sudo apache2ctl configtest && sudo systemctl reload apache2`.
+2. Entra en `http://localhost/pagina2.html` en el navegador y observa cómo intenta pasar a `https://localhost/pagina2.html` (si no tienes SSL/HTTPS configurado en Apache, mostrará aviso o error de conexión HTTPS; comenta o elimina la regla después para seguir trabajando en `http://localhost`).
+
+> **[INSERTAR CAPTURA 4.2]:** *Navegador mostrando el intento o redirección hacia `https://` al solicitar la versión `http://`.*
+
 ### 4.3. Evitar *Hotlinking* de imágenes desde sitios externos
+
 ```apache
 RewriteCond %{HTTP_REFERER} !^$
 RewriteCond %{HTTP_REFERER} !^http://(www\.)?ejemplo\.com/ [NC]
@@ -149,6 +165,12 @@ RewriteRule \.(gif|jpe?g|png)$ - [F,NC,L]
 ```
 
 - Bloquea (`[F]` - *Forbidden 403*) la carga directa de imágenes `.gif`, `.jpg`, `.jpeg` y `.png` si la petición proviene de una web externa distinta a nuestro dominio.
+
+**Cómo probarlo en el navegador:**
+1. Crea un archivo de imagen de prueba en `/var/www/html/prueba.png`, valida la configuración con `sudo apache2ctl configtest` y recarga con `sudo systemctl reload apache2`.
+2. Prepara una página HTML local (por ejemplo `externo.html` servida o abierta con un `Referer` distinto a `ejemplo.com`, o una pequeña página en otro puerto/host local) que incluya `<img src="http://localhost/prueba.png">`, ábrela en el navegador y revisa en `F12` -> **Red (Network)** el código `403 Forbidden` en la petición a `prueba.png`.
+
+> **[INSERTAR CAPTURA 4.3]:** *Navegador (con la pestaña de Red o la vista de la página) mostrando el bloqueo `403 Forbidden` al cargar la imagen desde un origen externo.*
 
 ---
 
