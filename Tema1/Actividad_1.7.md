@@ -1,0 +1,166 @@
+# Actividad #5: Reescritura de URLs con `mod_rewrite` en Apache
+
+En esta práctica se configura y comprueba el funcionamiento del módulo **`mod_rewrite`** en **Apache HTTP Server** sobre **Ubuntu**, apoyándonos en la documentación oficial sobre mapeo de contenidos y realizando los ejercicios prácticos propuestos sobre reescritura y redirección de URLs.
+
+---
+
+## Resumen teórico (Documentación oficial)
+
+Antes de implementar las reglas de reescritura, revisamos los conceptos clave en la documentación recomendada del enunciado:
+
+- **Mapeo de URLs a ubicaciones del sistema de archivos (`http://httpd.apache.org/docs/current/urlmapping.html`):** Explica cómo Apache traduce una URL solicitada por el cliente hacia un recurso físico en el servidor mediante directivas como `DocumentRoot`, `Alias` y `Redirect`.
+- **Módulo `mod_rewrite` (`http://httpd.apache.org/docs/current/mod/mod_rewrite.html`):** Motor basado en reglas y expresiones regulares que permite manipular y reescribir URLs al vuelo antes de que Apache resuelva la petición.
+- **Directivas principales:**
+  - `RewriteEngine On`: Activa el motor de reescritura en el contexto actual (`VirtualHost`, `<Directory>` o `.htaccess`).
+  - `RewriteBase`: Establece el prefijo de URL base para reescrituras relativas dentro de directorios.
+  - `RewriteCond`: Define condiciones previas que deben cumplirse para que se ejecute la regla siguiente.
+  - `RewriteRule`: Define el patrón de búsqueda (expresión regular), la URL de destino y las banderas (*flags*) como `[L]` (*Last*), `[R=301]` (*Redirect*) o `[NC]` (*No Case*).
+
+---
+
+## Paso 1: Habilitar el módulo `mod_rewrite` y preparar el entorno
+
+Por defecto, `mod_rewrite` viene instalado en Apache 2.4 en Ubuntu, pero deshabilitado. Lo activamos con `a2enmod`, instalamos PHP (necesario para probar los scripts dinámicos de los ejemplos) y reiniciamos el servicio.
+
+```bash
+sudo a2enmod rewrite
+sudo apt update && sudo apt install -y php libapache2-mod-php
+sudo systemctl restart apache2
+```
+
+> **[INSERTAR CAPTURA 1]:** *Terminal mostrando la activación del módulo con `sudo a2enmod rewrite` y el reinicio de Apache.*
+
+---
+
+## Paso 2: Configurar la directiva `<Directory>` (sin usar `.htaccess`)
+
+Tal como indica la nota del enunciado, en lugar de utilizar archivos `.htaccess`, incluimos las directivas de reescritura directamente dentro del bloque `<Directory /var/www/html>` del archivo de configuración de nuestro sitio (`/etc/apache2/sites-available/000-default.conf`), lo que además mejora el rendimiento del servidor.
+
+```bash
+sudo nano /etc/apache2/sites-available/000-default.conf
+```
+
+Estructura base dentro del `<VirtualHost *:80>`:
+
+```apache
+<Directory /var/www/html>
+    Options FollowSymLinks
+    AllowOverride None
+    RewriteEngine On
+    RewriteBase /
+
+    # Aquí iremos añadiendo las reglas RewriteRule de cada ejercicio
+</Directory>
+```
+
+---
+
+## Paso 3: Ejercicios prácticos (`pledin` - Módulo `mod_rewrite` en Apache)
+
+Realizamos los ejercicios propuestos en el artículo de referencia (`http://www.josedomingo.org/pledin/2011/10/ejemplos-del-modulo-rewrite-en-apache-2-2/`), creando los ficheros necesarios en `/var/www/html/` y probando cada regla.
+
+### 3.1. Reescritura simple de una página HTML a otra (`pagina1.html` → `pagina2.html`)
+
+Creamos dos ficheros de prueba sencillos en `/var/www/html/`:
+
+```bash
+echo "<h1>Esta es la Página 1</h1>" | sudo tee /var/www/html/pagina1.html
+echo "<h1>Esta es la Página 2 (destino reescrito)</h1>" | sudo tee /var/www/html/pagina2.html
+```
+
+Añadimos la regla en `<Directory /var/www/html>`:
+```apache
+RewriteRule ^pagina1\.html$ pagina2.html [L]
+```
+
+- **Funcionamiento:** Cuando el usuario solicita `http://localhost/pagina1.html`, Apache sirve internamente el contenido de `pagina2.html` sin que cambie la URL en la barra de direcciones del navegador.
+
+### 3.2. URLs amigables con parámetros (`operacion.php`)
+
+Creamos el script `/var/www/html/operacion.php` que recibe tres parámetros por `GET` (`op`, `op1` y `op2`):
+
+```bash
+sudo nano /var/www/html/operacion.php
+```
+
+Contenido de `operacion.php`:
+```php
+<?php
+$op  = $_GET['op']  ?? '';
+$op1 = $_GET['op1'] ?? 0;
+$op2 = $_GET['op2'] ?? 0;
+
+if ($op === 'suma') {
+    echo "<h1>Resultado: $op1 + $op2 = " . ($op1 + $op2) . "</h1>";
+} elseif ($op === 'resta') {
+    echo "<h1>Resultado: $op1 - $op2 = " . ($op1 - $op2) . "</h1>";
+} else {
+    echo "<h1>Operación no válida</h1>";
+}
+?>
+```
+
+Añadimos la regla de reescritura en `<Directory /var/www/html>`:
+```apache
+RewriteRule ^([a-z]+)/([0-9]+)/([0-9]+)$ operacion.php?op=$1&op1=$2&op2=$3 [L]
+```
+
+- `([a-z]+)` captura en `$1` el nombre de la operación (solo letras minúsculas).
+- `([0-9]+)` captura en `$2` el primer operando numérico.
+- `([0-9]+)` captura en `$3` el segundo operando numérico.
+- **Funcionamiento:** Al acceder a una URL limpia como `http://localhost/suma/5/3`, Apache la traduce internamente a `operacion.php?op=suma&op1=5&op2=3`.
+
+> **[INSERTAR CAPTURA 2]:** *Contenido de `/etc/apache2/sites-available/000-default.conf` mostrando el bloque `<Directory /var/www/html>` con las reglas `RewriteRule` configuradas.*
+
+---
+
+## Paso 4: Ejemplos adicionales de redirecciones útiles (`elarraydejota`)
+
+Siguiendo la guía complementaria de redirecciones comunes con `mod_rewrite`, probamos también reglas con condiciones (`RewriteCond`) y redirecciones externas (`[R=301]`):
+
+### 4.1. Redirección de dominio sin `www` a dominio con `www` (o viceversa)
+```apache
+RewriteCond %{HTTP_HOST} ^ejemplo\.com$ [NC]
+RewriteRule ^(.*)$ [http://www.ejemplo.com/$1](http://www.ejemplo.com/$1) [R=301,L]
+```
+
+- `RewriteCond %{HTTP_HOST}` comprueba si el dominio solicitado no lleva `www`.
+- `[R=301,L]` devuelve una redirección permanente HTTP `301` hacia la URL con `www` conservando la ruta capturada en `$1`.
+
+### 4.2. Redirección de HTTP a HTTPS
+```apache
+RewriteCond %{HTTPS} off
+RewriteRule ^(.*)$ https://%{HTTP_HOST}%{REQUEST_URI} [R=301,L]
+```
+
+- Comprueba si la conexión no está cifrada (`%{HTTPS} off`) y redirige automáticamente a la versión `https://`.
+
+### 4.3. Evitar *Hotlinking* de imágenes desde sitios externos
+```apache
+RewriteCond %{HTTP_REFERER} !^$
+RewriteCond %{HTTP_REFERER} !^http://(www\.)?ejemplo\.com/ [NC]
+RewriteRule \.(gif|jpe?g|png)$ - [F,NC,L]
+```
+
+- Bloquea (`[F]` - *Forbidden 403*) la carga directa de imágenes `.gif`, `.jpg`, `.jpeg` y `.png` si la petición proviene de una web externa distinta a nuestro dominio.
+
+---
+
+## Paso 5: Verificar la sintaxis, reiniciar Apache y comprobar en el navegador
+
+Validamos que no haya errores de sintaxis en la configuración de Apache y recargamos el servicio:
+
+```bash
+sudo apache2ctl configtest
+sudo systemctl restart apache2
+```
+
+> **[INSERTAR CAPTURA 3]:** *Terminal mostrando `Syntax OK` tras ejecutar `sudo apache2ctl configtest`.*
+
+Finalmente, abrimos el navegador web en nuestra máquina virtual Ubuntu y comprobamos los resultados:
+1. Accedemos a `http://localhost/pagina1.html` y verificamos que se muestra el contenido de `pagina2.html` manteniendo `pagina1.html` en la URL.
+2. Accedemos a `http://localhost/suma/5/3` y verificamos que `operacion.php` muestra `Resultado: 5 + 3 = 8`.
+
+> **[INSERTAR CAPTURA 4]:** *Navegador mostrando la petición `http://localhost/pagina1.html` cargando el contenido de la Página 2.*
+
+> **[INSERTAR CAPTURA 5]:** *Navegador mostrando la URL amigable `http://localhost/suma/5/3` ejecutando `operacion.php` correctamente.*
