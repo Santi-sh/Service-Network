@@ -1,4 +1,4 @@
-# Actividad #5: Reescritura de URLs con `mod_rewrite` en Apache
+# Actividad #7: Reescritura
 
 En esta práctica se configura y comprueba el funcionamiento del módulo **`mod_rewrite`** en **Apache HTTP Server** sobre **Ubuntu**, apoyándonos en la documentación oficial sobre mapeo de contenidos y realizando los ejercicios prácticos propuestos sobre reescritura y redirección de URLs.
 
