@@ -67,11 +67,15 @@ Creamos dos ficheros de prueba sencillos en `/var/www/html/`:
 echo "<h1>Esta es la Página 1</h1>" | sudo tee /var/www/html/pagina1.html
 echo "<h1>Esta es la Página 2 (destino reescrito)</h1>" | sudo tee /var/www/html/pagina2.html
 ```
+<img width="1166" height="92" alt="imagen" src="https://github.com/user-attachments/assets/c3c402bf-2987-4942-8e0b-9f18eb425b94" />
 
 Añadimos la regla en `<Directory /var/www/html>`:
 ```apache
 RewriteRule ^pagina1\.html$ pagina2.html [L]
 ```
+
+<img width="491" height="197" alt="imagen" src="https://github.com/user-attachments/assets/afbd5b38-4ce3-4073-90dc-5a04aa2ae1de" />
+
 
 - **Funcionamiento:** Cuando el usuario solicita `http://localhost/pagina1.html`, Apache sirve internamente el contenido de `pagina2.html` sin que cambie la URL en la barra de direcciones del navegador.
 
@@ -99,6 +103,8 @@ if ($op === 'suma') {
 }
 ?>
 ```
+<img width="803" height="314" alt="imagen" src="https://github.com/user-attachments/assets/5d178e44-2def-48ee-8797-1de28a337d96" />
+
 
 Añadimos la regla de reescritura en `<Directory /var/www/html>`:
 ```apache
@@ -110,7 +116,7 @@ RewriteRule ^([a-z]+)/([0-9]+)/([0-9]+)$ operacion.php?op=$1&op1=$2&op2=$3 [L]
 - `([0-9]+)` captura en `$3` el segundo operando numérico.
 - **Funcionamiento:** Al acceder a una URL limpia como `http://localhost/suma/5/3`, Apache la traduce internamente a `operacion.php?op=suma&op1=5&op2=3`.
 
-> **[INSERTAR CAPTURA 2]:** *Contenido de `/etc/apache2/sites-available/000-default.conf` mostrando el bloque `<Directory /var/www/html>` con las reglas `RewriteRule` configuradas.*
+<img width="800" height="218" alt="imagen" src="https://github.com/user-attachments/assets/fd7052e0-5851-4d6c-877d-6515b1184996" />
 
 ---
 
