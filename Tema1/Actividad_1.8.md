@@ -140,8 +140,7 @@ También podemos verificar cómo Apache ha interpretado los Virtual Hosts activo
 ```bash
 sudo apache2ctl -S
 ```
-
-> **[INSERTAR CAPTURA 3]:** *Terminal mostrando la salida de `sudo apache2ctl configtest` (`Syntax OK`) y `sudo apache2ctl -S` con los dos Virtual Hosts cargados en el puerto 80.*
+<img width="1036" height="401" alt="imagen" src="https://github.com/user-attachments/assets/32ad83b8-fcae-4f20-acd5-d58a576a1450" />
 
 ---
 
@@ -159,7 +158,8 @@ Añadimos las siguientes líneas al final del archivo:
 127.0.0.1   prueba.com www.prueba.com
 ```
 
-> **[INSERTAR CAPTURA 4]:** *Contenido del fichero `/etc/hosts` con las entradas de resolución local configuradas.*
+<img width="731" height="355" alt="imagen" src="https://github.com/user-attachments/assets/4c5dedc8-d3ee-420f-959a-e35e925c3bb4" />
+
 
 ---
 
@@ -169,5 +169,8 @@ Abrimos el navegador web dentro de nuestra máquina virtual Ubuntu y accedemos a
 * `http://ejemplo.com`
 * `http://prueba.com`
 
-> **[INSERTAR CAPTURA 5]:** *Navegador mostrando simultáneamente (en dos pestañas o ventanas) las páginas web cargadas de `http://ejemplo.com` y `http://prueba.com`.*
+<img width="1071" height="324" alt="imagen" src="https://github.com/user-attachments/assets/5edecb17-a37c-41d4-be30-bbf7009fdcc3" />
+
+<img width="1060" height="226" alt="imagen" src="https://github.com/user-attachments/assets/7432f33d-f88d-43cb-bb72-b7114f6dd0a9" />
+
 
