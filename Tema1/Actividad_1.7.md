@@ -128,7 +128,7 @@ Siguiendo la guía complementaria de redirecciones comunes con `mod_rewrite`, pr
 
 ```apache
 RewriteCond %{HTTP_HOST} ^ejemplo\.com$ [NC]
-RewriteRule ^(.*)$ [http://www.ejemplo.com/$1](http://www.ejemplo.com/$1) [R=301,L]
+RewriteRule ^(.*)$ http://www.ejemplo.com/$1 [R=301,L]
 ```
 
 - `RewriteCond %{HTTP_HOST}` comprueba si el dominio solicitado no lleva `www`
