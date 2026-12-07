@@ -22,6 +22,10 @@ Actividades | Descripción
 [Actividad 3](Tema1/Actividad_1.3.md) | Directiva básicas
 [Actividad 4](Tema1/Actividad_1.4.md) | Directiva básicas 2
 [Actividad 5](Tema1/Actividad_1.5.md) | Directiva directory
+[Actividad 6](Tema1/Actividad_1.6.md) | Expresiones regulares
+[Actividad 7](Tema1/Actividad_1.7.md) | Reescritura
 [Actividad 8](Tema1/Actividad_1.8.md) | VirtualHost
 [Actividad 9](Tema1/Actividad_1.9.md) | Autenticación
+[Actividad 9.2](Tema1/Actividad_1.9.2.md) | Autenticación Digest
+[Actividad 9.3](Tema1/Actividad_1.9.3.md) | Autenticación MySQL
 [Actividad 10](Tema1/Actividad_1.10.md) | SSL
