@@ -183,5 +183,4 @@ Expresión regular:
 - `2[0-4][0-9]` cubre del `200` al `249`.
 - `25[0-5]` cubre del `250` al `255`.
 
-> **[INSERTAR CAPTURA 3]:** *Captura final de los ejercicios completados / comprobación en RegexOne.*
 
