@@ -27,7 +27,8 @@ sudo systemctl restart apache2
 
 *Verificación:* Ejecuta `apache2ctl -M | grep dbd` y comprueba que aparecen `dbd_module` y `authn_dbd_module` cargados.
 
-> **[INSERTAR CAPTURA 1]:** *Terminal mostrando la instalación de `libaprutil1-dbd-mysql`, la activación de los módulos en Apache y el reinicio del servicio.*
+<img width="1044" height="643" alt="imagen" src="https://github.com/user-attachments/assets/74200eee-7ca9-4234-bb40-3f969fe69d20" />
+
 
 ---
 
@@ -66,6 +67,8 @@ htpasswd -bns siteuser siteuser
 
 Con la salida generada (`{SHA}...`), insertamos el registro en la tabla:
 
+<img width="681" height="49" alt="imagen" src="https://github.com/user-attachments/assets/96808a91-7c50-4ffc-a8b8-11b505354e27" />
+
 ```sql
 INSERT INTO mysql_auth (username, passwd, groups)
 VALUES ('siteuser', '{SHA}tk7HEH6Wo7SKT6+3FHCgiGnJ6dA=', 'sitegroup');
@@ -74,7 +77,8 @@ EXIT;
 
 *Verificación:* Conéctate con `mysql -u defaultsite_admin -p defaultsite_db` y ejecuta `SELECT username, groups FROM mysql_auth;` para confirmar que el usuario existe y la tabla responde.
 
-> **[INSERTAR CAPTURA 2]:** *Consola SQL mostrando la creación de la base de datos, la asignación de permisos y el registro insertado en `mysql_auth`.*
+<img width="501" height="135" alt="imagen" src="https://github.com/user-attachments/assets/71f5054a-89a5-4996-a0cb-68505052b1a3" />
+
 
 ---
 
@@ -124,7 +128,9 @@ sudo systemctl restart apache2
 
 *Verificación:* La orden `sudo apache2ctl configtest` debe devolver `Syntax OK` sin errores de `DBDriver` ni `DBDParams`.
 
-> **[INSERTAR CAPTURA 3]:** *Archivo de configuración de Apache con las directivas `DBD*` y `<Directory /var/www/html/protecteddir>` y salida `Syntax OK`.*
+<img width="606" height="241" alt="imagen" src="https://github.com/user-attachments/assets/9be4922c-0ead-42ea-b65a-13ab5f988e95" />
+
+<img width="407" height="140" alt="imagen" src="https://github.com/user-attachments/assets/6e56b07c-49b9-4457-8f67-8aabe257a7bc" />
 
 ---
 
@@ -133,8 +139,14 @@ sudo systemctl restart apache2
 Abrimos el navegador o consultamos desde terminal la ruta `http://localhost/protecteddir/` (o `http://<ip-del-servidor>/protecteddir/`):
 
 - Si se cancela o se introducen credenciales incorrectas, el servidor devuelve `401 Unauthorized`.
-- Al introducir `siteuser` y su contraseña correspondiente, Apache consulta `mysql_auth` mediante `mod_authn_dbd` y muestra el contenido protegido.
+- Al introducir `siteuser` y su contraseña correspondiente (que es siteuser también), Apache consulta `mysql_auth` mediante `mod_authn_dbd` y muestra el contenido protegido.
 
 *Verificación:* Solicita la URL sin credenciales con `curl -I http://localhost/protecteddir/` y confirma que responde `HTTP/1.1 401 Unauthorized`.
 
-> **[INSERTAR CAPTURA 4]:** *Solicitud de autenticación y acceso correcto al directorio protegido mediante credenciales almacenadas en la base de datos.*
+<img width="673" height="122" alt="imagen" src="https://github.com/user-attachments/assets/322bf162-aa44-4ac2-9ebf-28e773128870" />
+
+
+
+<img width="658" height="341" alt="imagen" src="https://github.com/user-attachments/assets/c8740ae6-4374-426b-93e3-0100e7a973c1" />
+
+<img width="707" height="200" alt="imagen" src="https://github.com/user-attachments/assets/96b070cb-9831-4c15-bbc1-53f47fd44210" />
