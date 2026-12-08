@@ -121,7 +121,7 @@ sudo phpenmod mbstring
 sudo systemctl restart apache2
 ```
 
-<img width="1119" height="719" alt="imagen" src="https://github.com/user-attachments/assets/3feb4bab-aed6-425f-9bee-55492b52b005" />
+<img width="1019" height="619" alt="imagen" src="https://github.com/user-attachments/assets/3feb4bab-aed6-425f-9bee-55492b52b005" />
 
 
 Para reforzar la seguridad del acceso a `phpMyAdmin`, restringimos su directorio en Apache (por ejemplo, limitando el acceso a la red local o combinándolo con autenticación adicional) y verificamos la configuración:
@@ -139,4 +139,8 @@ sudo systemctl reload apache2
 
 Accedemos en el navegador a `http://localhost/phpmyadmin` e iniciamos sesión con nuestro usuario de base de datos.
 
-> **[INSERTAR CAPTURA 6]:** *Pantalla de inicio de sesión o panel de `phpMyAdmin` en `http://localhost/phpmyadmin`.*
+<img width="755" height="484" alt="imagen" src="https://github.com/user-attachments/assets/99bc158a-04c3-475e-93f1-a5c5ed4f3e72" />
+
+<img width="1051" height="691" alt="imagen" src="https://github.com/user-attachments/assets/d6a53770-37ff-46ef-8dba-8971607c90fb" />
+
+
