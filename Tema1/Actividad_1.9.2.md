@@ -26,7 +26,8 @@ echo "<h1>Zona privada - Grupo 1 (dominio1)</h1>" | sudo tee /var/www/html/grupo
 echo "<h1>Zona privada - Grupo 2 (dominio1)</h1>" | sudo tee /var/www/html/grupo2/index.html
 ```
 
-> **[INSERTAR CAPTURA 1]:** *Terminal mostrando la activación de `auth_digest` y la creación de los directorios `grupo1` y `grupo2` con sus ficheros de prueba.*
+<img width="1239" height="330" alt="imagen" src="https://github.com/user-attachments/assets/90331abd-5e8a-46d8-b040-b41dbe7b69bb" />
+
 
 ---
 
@@ -50,8 +51,9 @@ sudo htdigest /etc/apache2/auth/usuarios_digest dominio2 user4
 sudo chown root:www-data /etc/apache2/auth/usuarios_digest
 sudo chmod 640 /etc/apache2/auth/usuarios_digest
 ```
+<img width="1082" height="417" alt="imagen" src="https://github.com/user-attachments/assets/6b8a9517-e115-47a9-9145-a6a6785c6df7" />
 
-> **[INSERTAR CAPTURA 2]:** *Terminal mostrando la ejecución de `htdigest` creando usuarios en `dominio1` y `dominio2` y el contenido de `/etc/apache2/auth/usuarios_digest`.*
+<img width="805" height="123" alt="imagen" src="https://github.com/user-attachments/assets/107906ec-782e-404c-a599-db1c86920368" />
 
 ---
 
@@ -90,7 +92,9 @@ sudo apache2ctl configtest
 sudo systemctl restart apache2
 ```
 
-> **[INSERTAR CAPTURA 3]:** *Configuración de `/etc/apache2/sites-available/000-default.conf` y salida de `sudo apache2ctl configtest` (`Syntax OK`).*
+<img width="509" height="341" alt="imagen" src="https://github.com/user-attachments/assets/4756bb16-51ea-4b9a-b153-81922028a2bc" />
+
+<img width="1037" height="110" alt="imagen" src="https://github.com/user-attachments/assets/72776982-4e53-42f6-b907-5b0d82ae8789" />
 
 ---
 
@@ -98,9 +102,11 @@ sudo systemctl restart apache2
 
 Probamos en el navegador o desde consola accediendo a `http://localhost/grupo1/` y `http://localhost/grupo2/`:
 - Con un usuario de **`dominio1`** (`user1` o `user2`) el acceso es concedido en ambos directorios.
-- Con un usuario de **`dominio2`** (`user3` o `user4`) el servidor rechaza el acceso (`401 Unauthorized`).
+<img width="632" height="180" alt="imagen" src="https://github.com/user-attachments/assets/280ead25-0977-4417-b42f-c61d7ff0258f" />
 
-> **[INSERTAR CAPTURA 4]:** *Ventana de autenticación Digest y acceso correcto a `grupo1` y `grupo2` con un usuario de `dominio1` (y denegación con un usuario de `dominio2`).*
+- Con un usuario de **`dominio2`** (`user3` o `user4`) el servidor rechaza el acceso (`401 Unauthorized`).
+<img width="675" height="341" alt="imagen" src="https://github.com/user-attachments/assets/ca220cf6-43b4-42d7-afed-3a8c93eff79e" />
+
 
 ---
 
@@ -115,7 +121,8 @@ sudo phpenmod mbstring
 sudo systemctl restart apache2
 ```
 
-> **[INSERTAR CAPTURA 5]:** *Terminal mostrando la instalación de `phpmyadmin` y el reinicio de Apache.*
+<img width="1119" height="719" alt="imagen" src="https://github.com/user-attachments/assets/3feb4bab-aed6-425f-9bee-55492b52b005" />
+
 
 Para reforzar la seguridad del acceso a `phpMyAdmin`, restringimos su directorio en Apache (por ejemplo, limitando el acceso a la red local o combinándolo con autenticación adicional) y verificamos la configuración:
 
