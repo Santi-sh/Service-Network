@@ -15,14 +15,19 @@ Antes de comenzar con la configuración en el servidor, preparamos la infraestru
    - **SSH (Puerto 22):** Para conectarnos por terminal.
    - **HTTP (Puerto 80):** Necesario para el tráfico web normal y para la validación de Let's Encrypt.
    - **HTTPS (Puerto 443):** Necesario para el tráfico web cifrado.
+  
 
-> 📸 **[CAPTURA 1: Panel de AWS EC2 mostrando la instancia en ejecución (Running), su dirección IP pública y las reglas de entrada del Grupo de Seguridad con los puertos 22, 80 y 443 abiertos]**
+<img width="1709" height="833" alt="imagen" src="https://github.com/user-attachments/assets/24b83b53-50dc-4d08-8b8b-49a041715d18" />
+
 
 3. Conectarse a la instancia por SSH y actualizar los repositorios e instalar **Apache**:
 ```bash
 sudo apt update && sudo apt upgrade -y
 sudo apt install apache2 -y
 ```
+
+<img width="1534" height="759" alt="imagen" src="https://github.com/user-attachments/assets/6f26a221-0ada-4a12-8e8b-2303113a83f1" />
+
 
 ---
 
@@ -39,7 +44,8 @@ sudo openssl req -x509 -nodes -days 365 -newkey rsa:2048 \
 
 Durante el proceso nos solicitará rellenar una serie de campos (país, provincia, localidad, organización, etc.). El más importante es **`Common Name`**, donde debemos introducir la **IP pública de nuestra instancia EC2**.
 
-> 📸 **[CAPTURA 2: Terminal ejecutando el comando `openssl` donde se vean los datos introducidos (especialmente el Common Name con la IP de AWS) y la generación de los archivos]**
+<img width="1920" height="413" alt="imagen" src="https://github.com/user-attachments/assets/4048ab56-cd9c-488a-a0e0-b205548d088c" />
+
 
 ### 1.2. Activación del módulo SSL y configuración del Virtual Host
 Habilitamos el módulo `ssl` de Apache:
