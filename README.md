@@ -31,4 +31,4 @@ Actividades | Descripción
 [Actividad 10](Tema1/Actividad_1.10.md) | SSL
 
 
-🖥 **[Abrir — Trabajo 1º Trimestre](./https://github.com/Santi-sh/Trabajo-1-trimestre.-Servidores-web)**(.https://github.com/Santi-sh/Trabajo-1-trimestre.-Servidores-web)
+🖥 **[Abrir — Trabajo 1º Trimestre](./https://github.com/Santi-sh/Trabajo-1-trimestre.-Servidores-web)**
